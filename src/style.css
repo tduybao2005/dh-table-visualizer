@@ -1,0 +1,129 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --danger: #f87171;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+}
+
+button, input, select { font: inherit; color: inherit; }
+
+button, select {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+button:hover, select:hover { border-color: var(--muted); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Bảng nhập bên trái */
+.panel {
+  padding: 20px 16px;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+h1 { margin: 0 0 16px; font-size: 20px; }
+
+.dh-convention { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.dh-convention select { flex: 1; min-width: 0; }
+
+.dh-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.dh-table th, .dh-table td { padding: 3px; text-align: center; }
+.dh-table thead th { color: var(--muted); font-weight: 600; }
+.dh-table th:first-child { width: 48px; }
+.dh-table th:last-child { width: 34px; }
+
+.dh-table input {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dh-table input[aria-invalid] {
+  border-color: var(--danger);
+  background: #450a0a;
+  color: var(--danger);
+}
+
+.dh-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+.dh-delete { width: 100%; padding: 4px 0; border-color: transparent; background: none; color: var(--muted); }
+.dh-delete:hover { border-color: var(--danger); color: var(--danger); }
+
+.dh-actions { display: flex; gap: 8px; margin-top: 12px; }
+.dh-note { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
+
+/* Cảnh 3D */
+.stage { position: relative; overflow: hidden; container-type: inline-size; }
+#scene { position: absolute; inset: 0; }
+#scene canvas { position: absolute; inset: 0; }
+
+.scene-labels { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+.stage-overlay {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#grid-scale { margin: 0; color: var(--muted); font-size: 13px; }
+
+/* CSS2DRenderer ghi đè `transform` của nhãn: muốn dời nhãn thì chỉnh `center` trong robotView.ts. */
+.label {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow: 0 0 3px #0b1120, 0 0 3px #0b1120, 0 0 3px #0b1120;
+}
+
+.label sub { font-size: 0.75em; line-height: 0; }
+.label-origin { color: #f8fafc; }
+.label-link { font-size: 12px; }
+
+/* Cảnh hẹp thì mô hình nhỏ theo, nhãn cũng phải nhỏ lại để khỏi đè nhau. */
+@container (max-width: 600px) {
+  .label { font-size: 11px; }
+  .label-link { font-size: 10px; }
+}
+
+@media (max-width: 799px) {
+  body { height: auto; display: block; }
+  .panel { border-right: 0; border-bottom: 1px solid var(--border); overflow: visible; }
+  .stage { height: 100vw; min-height: 320px; max-height: 80vh; }
+}

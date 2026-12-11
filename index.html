@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mô phỏng bảng DH 3D</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <aside class="panel">
+      <h1>Mô phỏng bảng DH 3D</h1>
+      <div id="dh-table"></div>
+    </aside>
+    <main class="stage">
+      <div id="scene"></div>
+      <div class="stage-overlay">
+        <button type="button" id="reset-camera">Đặt lại góc nhìn</button>
+        <p id="grid-scale"></p>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
